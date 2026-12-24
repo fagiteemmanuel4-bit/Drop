@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connect to Drop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09090b;color:#f4f4f5;font:16px system-ui,Segoe UI,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{width:min(100%,420px);background:#141417;border:1px solid #27272a;border-radius:24px;padding:28px}
+.brand{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:650;letter-spacing:-1px}.brand svg{width:22px;height:26px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-1px;margin:32px 0 10px}p{color:#a1a1aa;line-height:1.55;margin:8px 0 18px}
+a{display:block;text-align:center;text-decoration:none;border-radius:24px;padding:14px 18px;font-weight:600;margin:10px 0}
+.primary{background:#f4f4f5;color:#09090b}.secondary{border:1px solid #3f3f46;color:#f4f4f5}
+details{margin-top:22px;color:#a1a1aa;font-size:13px}code{display:block;overflow-wrap:anywhere;color:#d4d4d8;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<div class="brand"><svg viewBox="0 0 96 112" aria-hidden="true"><path fill="#f4f4f5" d="M48 6C60 26 76 42 76 60A28 28 0 0 1 20 60C20 42 36 26 48 6Z"/><path fill="none" stroke="#f4f4f5" stroke-width="7" stroke-linecap="round" d="M10 90C22 108 74 108 86 90"/></svg>drop</div>
+<h1>Connect to Drop</h1>
+<p id="intro">Open Drop on your Android phone or install it directly from this PC. No internet is needed.</p>
+<a id="open" class="primary" hidden>Open Drop and pair</a>
+<a id="download" class="secondary" href="/Drop-Android.apk" download="Drop-Android.apk">Download Drop for Android</a>
+<p id="steps">After downloading, open the APK and approve Android’s installation prompt. Return here and tap Open Drop and pair.</p>
+<details><summary>Verify the APK</summary><p>This local download uses HTTP. On a trusted network, compare the APK’s SHA-256 with the value shown in Windows Drop Help before installing.</p><code>__APK_SHA256__</code></details>
+</main>
+<script>
+(()=>{
+ const fragment=location.hash.slice(1);
+ const match=/^([0-9a-f]{16})\.([A-Za-z0-9_-]{43})$/.exec(fragment);
+ const open=document.getElementById('open'),download=document.getElementById('download');
+ if(!match){document.getElementById('intro').textContent='Scan the current QR code on your Windows PC to pair.';return;}
+ const suffix=location.hostname+'/47832/'+match[1]+'/'+match[2];
+ const deep='drop://pair/'+suffix;
+ const fallback=location.origin+'/?install=1#'+fragment;
+ const intent='intent://pair/'+suffix+'#Intent;scheme=drop;package=com.drop.local;S.browser_fallback_url='+encodeURIComponent(fallback)+';end';
+ const android=/Android/i.test(navigator.userAgent);
+ open.href=android?intent:deep;open.hidden=false;open.className='primary';download.className='secondary';
+ if(new URLSearchParams(location.search).get('install')==='1'){
+  document.getElementById('intro').textContent='Install Drop from this PC, then return to pair.';
+  if(android&&!sessionStorage.getItem('dropDownloadAttempted')){
+   sessionStorage.setItem('dropDownloadAttempted','1');download.click();
+  }
+ }else if(android&&!sessionStorage.getItem('dropOpenAttempted')){
+  sessionStorage.setItem('dropOpenAttempted','1');
+  // Some browsers require a tap before opening an external app.
+  setTimeout(()=>{if(!document.hidden)location.href=intent;},250);
+ }
+})();
+</script>
+</body></html>
