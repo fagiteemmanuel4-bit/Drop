@@ -11,7 +11,7 @@ export default function Footer() {
         </div>
         <nav aria-label="Footer">
           <ul className="grid grid-cols-2 gap-x-14 text-sm text-mist sm:grid-cols-3">
-            {[...nav, { href: "#downloads", label: "Downloads" }, { href: "#top", label: "Back to top" }].map((n) => (
+            {[...nav, { href: "#downloads", label: "Downloads" }, { href: "https://github.com/fagiteemmanuel4-bit/Drop", label: "Source code" }, { href: "#top", label: "Back to top" }].map((n) => (
               <li key={n.href}><a href={n.href} className="block py-2 hover:text-frost">{n.label}</a></li>
             ))}
           </ul>
