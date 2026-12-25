@@ -29,7 +29,7 @@ export default function Downloads() {
                 </dl>
                 <div className="mt-auto">
                   <DownloadButton platform={platform} className="w-full" />
-                  {!r.url && !stats?.[platform]?.url && <p className="mt-3 text-center text-sm text-ember">{failed ? "Release information unavailable" : stats ? "Release file not linked yet" : "Checking releases…"}</p>}
+                  {platform === "android" && !r.url && !stats?.[platform]?.url && <p className="mt-3 text-center text-sm text-ember">{failed ? "Release information unavailable" : stats ? "Release file not linked yet" : "Checking releases…"}</p>}
                 </div>
               </article>
             );
