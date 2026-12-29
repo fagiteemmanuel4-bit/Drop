@@ -14,8 +14,8 @@ export default function Hero() {
           Send files from your Android phone to your Windows PC over your local network. No internet needed.
         </p>
         <div className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          <DownloadButton platform="windows" />
-          <DownloadButton platform="android" variant="glass" />
+          <DownloadButton platform="android" />
+          <DownloadButton platform="windows" variant="glass" />
         </div>
       </div>
       <div className="text-center"><DownloadCount /></div>
