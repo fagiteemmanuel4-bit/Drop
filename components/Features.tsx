@@ -1,15 +1,15 @@
 import { Files, History, LockKeyhole, Network, QrCode, Share2, WifiOff } from "lucide-react";
 
 const lead = [
-  { Icon: Network, title: "Local transfers", text: "Files move across your own network, from your phone to your PC." },
-  { Icon: WifiOff, title: "Works offline", text: "No internet connection is needed. The two devices only need to reach each other." },
-  { Icon: LockKeyhole, title: "Encrypted transfers", text: "Files are encrypted while they travel between your devices." },
+  { Icon: Network, title: "Local PC transfers", text: "The Android 1.3 app sends files to a paired Windows PC on a reachable local network." },
+  { Icon: WifiOff, title: "No internet required", text: "Android 1.3 and Windows can transfer over the same local network without internet access." },
+  { Icon: LockKeyhole, title: "Encrypted PC transfers", text: "The Android 1.3 to Windows path uses a pinned TLS connection and paired device credentials." },
 ];
 const more = [
-  { Icon: QrCode, title: "QR pairing", text: "Scan once to connect your phone and PC. No addresses to type." },
+  { Icon: QrCode, title: "QR pairing", text: "Pair the Android 1.3 app with a Windows PC by scanning its QR code." },
   { Icon: Files, title: "Multiple files", text: "Select several files and send them together." },
-  { Icon: Share2, title: "Native Android sharing", text: "Drop appears in the Share menu you already use." },
-  { Icon: History, title: "Remembered devices", text: "Paired devices are remembered for next time." },
+  { Icon: Share2, title: "Native Android sharing", text: "Drop appears in the Android Share menu." },
+  { Icon: History, title: "Remembered devices", text: "Paired PCs are remembered for next time." },
 ];
 
 export default function Features() {
@@ -17,6 +17,9 @@ export default function Features() {
     <section id="features" aria-labelledby="features-title" className="section">
       <div className="shell">
         <h2 id="features-title" className="h2 max-w-2xl">Made to stay out of your way.</h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-mist">
+          These secure-transfer details apply to Android 1.3 sending to Windows. The separate Android phone preview uses the same Wi-Fi and is experimental.
+        </p>
         <ul className="mt-14 grid gap-4 md:grid-cols-3">
           {lead.map(({ Icon, title, text }) => (
             <li key={title} className="glass rounded-3xl p-8">
