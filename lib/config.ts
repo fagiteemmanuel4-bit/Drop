@@ -7,9 +7,9 @@ const value = (v: string | undefined, fallback = "") => v?.trim() || fallback;
 export const site = {
   name: "Drop",
   url: value(process.env.NEXT_PUBLIC_SITE_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : "http://localhost:3000").replace(/\/$/, ""),
-  title: "Drop: send files from Android to Windows over your local network",
+  title: "Drop: local file sharing between Android and Windows",
   description:
-    "Drop sends files from your Android phone to your Windows PC over your local network, without internet. Pair with a QR code, then share from any app.",
+    "Drop 1.3 sends files from Android to a paired Windows PC over a reachable local network. An experimental Android-to-Android preview is also available. Direct no-router mode and Windows-to-Android sending are in development.",
 };
 
 export type Platform = "windows" | "android";
