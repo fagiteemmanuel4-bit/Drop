@@ -4,8 +4,8 @@ import { useReleaseStats } from "@/lib/useReleaseStats";
 import { releases, type Platform } from "@/lib/config";
 
 const about: Record<Platform, string> = {
-  windows: "Receives your files and shows the floating transfer orb, with a soft sound as each transfer begins.",
-  android: "Install the Android 1.3 test build, then share files to a paired Windows PC on the same local Wi-Fi network.",
+  windows: "Receives files sent from the Android 1.3 app on the same reachable local network.",
+  android: "Share files to a paired Windows PC on the same reachable local network. The Android 1.3 build does not receive files from Windows.",
 };
 
 const androidPreview =
@@ -17,16 +17,23 @@ export default function Downloads() {
     <section id="downloads" aria-labelledby="downloads-title" className="section">
       <div className="shell">
         <h2 id="downloads-title" className="h2 text-center">Get Drop.</h2>
-        <p className="lead mx-auto mt-5 text-center">You’ll need the Windows app on your PC and the Android app on your phone.</p>
+        <p className="lead mx-auto mt-5 text-center">Choose a build for the device you want to use.</p>
         <article className="glass mx-auto mt-10 max-w-3xl rounded-[2rem] p-7 sm:p-10">
           <p className="text-sm font-semibold uppercase tracking-[.16em] text-sky-300">Android preview</p>
           <h3 className="mt-3 text-3xl font-semibold tracking-tight">Try nearby sharing between phones.</h3>
           <p className="mt-4 leading-relaxed text-mist">
-            Install this preview on two Android phones. Connect both to the same Wi-Fi. On the receiving phone, add Drop in Quick Settings and turn it on. On the sending phone, share a file with Drop; the receiver can accept or decline.
+            Install this preview on two Android phones and connect them to the same Wi-Fi network. On the receiving phone, add Drop in Quick Settings and turn it on. On the sending phone, share a file with Drop; the receiver can accept or decline.
           </p>
-          <p className="mt-4 text-sm text-mist">Experimental preview. Android 8 or newer. It does not connect to the current Windows receiver.</p>
-          <p className="mt-2 text-sm text-ember">Transfers are currently unencrypted. Test with non-sensitive files on a trusted Wi-Fi network.</p>
+          <p className="mt-4 text-sm text-mist">Experimental preview for Android 8 or newer. This build uses the same Wi-Fi network and does not connect to the Windows receiver.</p>
+          <p className="mt-2 text-sm text-ember">Transfers in this preview are unencrypted. Use non-sensitive files on a trusted network.</p>
           <a href={androidPreview} className="btn btn-primary mt-7 w-full sm:w-auto">Download Android preview APK</a>
+        </article>
+        <article className="mx-auto mt-4 max-w-3xl rounded-3xl border border-white/10 bg-white/[.035] p-6 sm:p-8">
+          <p className="text-sm font-semibold uppercase tracking-[.16em] text-mist">In development</p>
+          <h3 className="mt-2 text-2xl font-semibold tracking-tight">Direct nearby mode and PC-to-phone sending</h3>
+          <p className="mt-3 leading-relaxed text-mist">
+            Wi-Fi Direct is the planned way to share without both devices joining the same router or hotspot. It needs compatible radio support and a matching implementation on each device. Direct mode and Windows-to-Android sending are not included in the downloads below yet.
+          </p>
         </article>
         <div className="mt-14 grid gap-4 md:grid-cols-2">
           {(Object.keys(releases) as Platform[]).map((platform) => {
