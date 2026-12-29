@@ -5,7 +5,7 @@ import { releases, type Platform } from "@/lib/config";
 
 const about: Record<Platform, string> = {
   windows: "Receives your files and shows the floating transfer orb, with a soft sound as each transfer begins.",
-  android: "Pairs with your PC and adds Drop to your Share menu. You can also get it from your PC over the local network.",
+  android: "Install the Android 1.3 test build, then share files to a paired Windows PC on the same local Wi-Fi network.",
 };
 
 export default function Downloads() {
