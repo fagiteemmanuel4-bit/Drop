@@ -25,6 +25,7 @@ export default function Downloads() {
             Install this preview on two Android phones. Connect both to the same Wi-Fi. On the receiving phone, add Drop in Quick Settings and turn it on. On the sending phone, share a file with Drop; the receiver can accept or decline.
           </p>
           <p className="mt-4 text-sm text-mist">Experimental preview. Android 8 or newer. It does not connect to the current Windows receiver.</p>
+          <p className="mt-2 text-sm text-ember">Transfers are currently unencrypted. Test with non-sensitive files on a trusted Wi-Fi network.</p>
           <a href={androidPreview} className="btn btn-primary mt-7 w-full sm:w-auto">Download Android preview APK</a>
         </article>
         <div className="mt-14 grid gap-4 md:grid-cols-2">
