@@ -24,6 +24,7 @@ import java.net.Socket
 import android.provider.OpenableColumns
 
 class DropActivity : Activity() {
+    private val notificationRequestCode = 410
     private lateinit var root: LinearLayout
     private var nsd: NsdManager? = null
     private var discovery: NsdManager.DiscoveryListener? = null
@@ -42,7 +43,35 @@ class DropActivity : Activity() {
         chosen.clear()
         if (intent.action == Intent.ACTION_SEND) (intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM))?.let { chosen.add(it) }
         if (intent.action == Intent.ACTION_SEND_MULTIPLE) intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)?.let { chosen.addAll(it) }
+        if (intent.getBooleanExtra("enable_receiver", false)) {
+            if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), notificationRequestCode)
+            } else enableReceiver()
+        }
         if (intent.getBooleanExtra("incoming_request", false)) showIncoming(intent) else showHome()
+    }
+
+    private fun enableReceiver() {
+        if (!ReceiveService.hasWifi(this)) {
+            intent.putExtra("wifi_required", true)
+            showHome()
+            return
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(Intent(this, ReceiveService::class.java).setAction(ReceiveService.START))
+        else startService(Intent(this, ReceiveService::class.java).setAction(ReceiveService.START))
+        showHome()
+    }
+
+    @Deprecated("Android permission callback")
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == notificationRequestCode) {
+            if (grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED) enableReceiver()
+            else {
+                intent.putExtra("permission_denied", true)
+                showHome()
+            }
+        }
     }
 
     private fun title(t: String, size: Float = 28f) = TextView(this).apply { text = t; textSize = size; setTextColor(textColor); gravity = Gravity.CENTER; setPadding(0, 8, 0, 8) }
@@ -53,6 +82,7 @@ class DropActivity : Activity() {
         root.addView(title(if (chosen.isEmpty()) "Drop" else "Share with Drop"))
         root.addView(title(if (ReceiveService.isEnabled(this)) "Receiving is on" else "Turn on Drop from Quick Settings" , 15f).apply { setTextColor(muted) })
         if (intent.getBooleanExtra("wifi_required", false)) root.addView(title("Turn on Wi-Fi or connect to a hotspot to enable Drop.", 15f).apply { setTextColor(Color.rgb(255, 177, 119)) })
+        if (intent.getBooleanExtra("permission_denied", false)) root.addView(title("Allow notifications to see and answer receive requests.", 15f).apply { setTextColor(Color.rgb(255, 177, 119)) })
         if (chosen.isNotEmpty()) {
             root.addView(title("${chosen.size} item${if (chosen.size == 1) "" else "s"} ready", 16f))
             root.addView(button("Find nearby devices") { discover() })

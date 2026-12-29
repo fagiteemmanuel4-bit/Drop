@@ -21,7 +21,7 @@ class DropTileService : TileService() {
                 return
             }
             if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                val i = Intent(this, DropActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                val i = Intent(this, DropActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("enable_receiver", true)
                 startActivityAndCollapse(i)
                 return
             }
