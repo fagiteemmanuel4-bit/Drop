@@ -29,7 +29,7 @@ export const releases: Record<
   },
   android: {
     name: "Drop for Android",
-    action: "Get Android APK",
+    action: "Download Android 1.3 APK",
     fileType: "APK file",
     url: value(process.env.NEXT_PUBLIC_ANDROID_URL, "https://raw.githubusercontent.com/fagiteemmanuel4-bit/Drop/main/downloads/Drop-Android-1.3.apk"),
     version: value(process.env.NEXT_PUBLIC_ANDROID_VERSION, "1.3.0"),
