@@ -8,6 +8,9 @@ const about: Record<Platform, string> = {
   android: "Install the Android 1.3 test build, then share files to a paired Windows PC on the same local Wi-Fi network.",
 };
 
+const androidPreview =
+  "https://github.com/fagiteemmanuel4-bit/Drop/releases/download/android-native-preview/Drop-Android-native-preview.apk";
+
 export default function Downloads() {
   const { stats, failed } = useReleaseStats();
   return (
@@ -15,6 +18,15 @@ export default function Downloads() {
       <div className="shell">
         <h2 id="downloads-title" className="h2 text-center">Get Drop.</h2>
         <p className="lead mx-auto mt-5 text-center">You’ll need the Windows app on your PC and the Android app on your phone.</p>
+        <article className="glass mx-auto mt-10 max-w-3xl rounded-[2rem] p-7 sm:p-10">
+          <p className="text-sm font-semibold uppercase tracking-[.16em] text-sky-300">Android preview</p>
+          <h3 className="mt-3 text-3xl font-semibold tracking-tight">Try nearby sharing between phones.</h3>
+          <p className="mt-4 leading-relaxed text-mist">
+            Install this preview on two Android phones. Connect both to the same Wi-Fi. On the receiving phone, add Drop in Quick Settings and turn it on. On the sending phone, share a file with Drop; the receiver can accept or decline.
+          </p>
+          <p className="mt-4 text-sm text-mist">Experimental preview. Android 8 or newer. It does not connect to the current Windows receiver.</p>
+          <a href={androidPreview} className="btn btn-primary mt-7 w-full sm:w-auto">Download Android preview APK</a>
+        </article>
         <div className="mt-14 grid gap-4 md:grid-cols-2">
           {(Object.keys(releases) as Platform[]).map((platform) => {
             const r = releases[platform];
