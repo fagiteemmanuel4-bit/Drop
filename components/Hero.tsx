@@ -14,18 +14,17 @@ export default function Hero() {
           Share with Drop.
         </h1>
         <p className="lead mt-5">
-          Try nearby sharing between Android phones. Install the preview on both phones and connect them to the same Wi-Fi.
+          Try the Android phone-to-phone preview on the same Wi-Fi, or pair Android with a Windows PC.
         </p>
         <div className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          <a href={androidPreview} className="btn btn-primary">Download Android preview APK</a>
+          <a href={androidPreview} className="btn btn-primary">Download Android phone preview</a>
           <DownloadButton platform="android" variant="glass" />
         </div>
         <p className="mt-3 max-w-xl text-sm text-mist">
-          Preview is Android-to-Android only. For sending to a Windows PC, use the Android 1.3 APK.
+          Direct no-router sharing and sending from Windows to Android are still in development.
         </p>
       </div>
       <div className="text-center"><DownloadCount /></div>
-      {/* Nested arcs echo the catch line under the drop in the logo */}
       <svg aria-hidden viewBox="0 180 1200 340" preserveAspectRatio="none" className="mt-6 h-20 w-full shrink-0 sm:h-24">
         <defs>
           <linearGradient id="arc" x1="0" x2="1">
